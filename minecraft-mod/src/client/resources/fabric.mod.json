@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "synth_hitbox",
+  "version": "${version}",
+  "name": "Synth Hitbox",
+  "description": "Client-side PvP visual and quality-of-life settings for Minecraft Java 26.3.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.synth.hitbox.SynthHitboxClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
