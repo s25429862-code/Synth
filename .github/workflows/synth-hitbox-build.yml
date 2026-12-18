@@ -1,0 +1,37 @@
+name: Build Synth Hitbox
+
+on:
+  push:
+    branches: [synth-hitbox-mod]
+    paths:
+      - "minecraft-mod/**"
+      - ".github/workflows/synth-hitbox-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.8.2"
+      - name: Build Fabric mod
+        working-directory: minecraft-mod
+        run: gradle build --no-daemon
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: Synth-Hitbox-Minecraft-26.3
+          path: minecraft-mod/build/libs/*.jar
+          if-no-files-found: error
