@@ -29,6 +29,12 @@ private val White = Color(0xFFF7F3FF)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.statusBarColor = android.graphics.Color.rgb(11, 9, 18)
+        window.navigationBarColor = android.graphics.Color.rgb(11, 9, 18)
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
         setContent { SynthApp() }
     }
 }
@@ -43,8 +49,14 @@ fun SynthApp() {
         background = Bg, surface = Panel, primary = Purple,
         onBackground = White, onSurface = White
     )) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Bg,
+            contentColor = White
+        ) {
         Column(
-            Modifier.fillMaxSize().background(Bg)
+            Modifier.fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing)
                 .padding(horizontal = 18.dp, vertical = 14.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -88,6 +100,7 @@ fun SynthApp() {
                 "Library" -> LibraryPage()
                 else -> SettingsPage()
             }
+        }
         }
     }
 }
